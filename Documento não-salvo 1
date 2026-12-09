@@ -1,0 +1,13 @@
+create table public.produtos (
+  id bigserial not null,
+  nome character varying(120) not null,
+  categoria character varying(60) null,
+  preco_unitario numeric(10, 2) not null,
+  quantidade_atual integer not null default 0,
+  estoque_minimo integer not null default 5,
+  criado_em timestamp with time zone null default now(),
+  constraint produtos_pkey primary key (id),
+  constraint produtos_estoque_minimo_check check ((estoque_minimo >= 0)),
+  constraint produtos_preco_unitario_check check ((preco_unitario >= (0)::numeric)),
+  constraint produtos_quantidade_atual_check check ((quantidade_atual >= 0))
+) TABLESPACE pg_default;
