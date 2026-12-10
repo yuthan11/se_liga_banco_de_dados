@@ -11,3 +11,15 @@ create table public.produtos (
   constraint produtos_preco_unitario_check check ((preco_unitario >= (0)::numeric)),
   constraint produtos_quantidade_atual_check check ((quantidade_atual >= 0))
 ) TABLESPACE pg_default;
+
+create table public.alertas_estoque (
+  id bigserial not null,
+  produto_id bigint not null,
+  mensagem text not null,
+  resolvido boolean not null default false,
+  criado_em timestamp with time zone null default now(),
+  constraint alertas_estoque_pkey primary key (id),
+  constraint alertas_estoque_produto_id_fkey foreign KEY (produto_id) references produtos (id) on delete CASCADE
+) TABLESPACE pg_default;
+
+
